@@ -1,0 +1,38 @@
+Separate local control, 2026-12-14 UTC
+Day.js demo 4daace61a1e44efc2c79f25ea11c2141ccc74d0e (iamkun/dayjs e27ee8021a512b5770ffe683e010830bb9b6fb6d)
+Consumer commitkin/demo-mui-x-dayjs 7362a4ff49c801fcc6756bdf7fa14ef1020058fb
+Test-only backport of mui/mui-x 3353a21c1c9ceccd575f1d74ec939a0c1f7ed823 lines 152-159 in AdapterDayjs.test.tsx
+Unmodified AdapterDayjs.ts from 9084cd25c01b144499d5bae4d1467a56ddc38237
+package-lock.json SHA256 1e73d97ffd44e858df6d0c7273014ecb8797b9142fea32930ba9c0eed981094a
+Apply only this src/plugin/timezone/index.js hunk from https://github.com/iamkun/dayjs/pull/3227 at 4be96ec9dc8acb850050c9006809e7b12c67a2fd (open at replay time).
+Rebuild via BABEL_ENV=build node build.cjs as on the candidate. Only the timezone source and built plugin differ.
+Run Commitkin runner/assets/suite.mjs (SHA256 a3680e762c454ffd88c5928ab2b6f3298e54feb0bee82a814b6c7314b513bebb) locally with the same pinned container and command.
+node:26.14.0-bookworm@sha256:9f86aa4ebc43c4d83c6c53ed61ec5b969a5204c6c59af9ff36a1d566b9b6218f linux/amd64 npm 11.21.3
+npm pack --offline, then a fresh npm ci --offline and npm test. Mac archive metadata warnings omitted.
+
+@@ -62,7 +62,8 @@ export default (o, c, d) => {
+     const utcTs = d.utc(utcString).valueOf()
+     let asTS = +timestamp
+     const over = asTS % 1000
+-    asTS -= over
++    // `%` keeps the sign of negative timestamps (before 1970), so round down explicitly
++    asTS -= over >= 0 ? over : 1000 + over
+     return (utcTs - asTS) / (60 * 1000)
+   }
+
+
+added 57 packages in 1s
+COMMITKIN_PACKAGE {"artifact":"fdd21f0c953b8cfc388e26addaccaa85939e916fcc7b93491b7e72a889a0c634","installed":"fdd21f0c953b8cfc388e26addaccaa85939e916fcc7b93491b7e72a889a0c634","dependencies":"34d34d175f7e979a911afef53889ba0c4b3a5ad3f6053216822e6a706c4da92c"}
+COMMITKIN_TEST_START
+
+> demo-mui-x-dayjs@1.0.0 test
+> TZ=UTC vitest packages/x-date-pickers/src/AdapterDayjs/AdapterDayjs.test.tsx --run --reporter=json --outputFile=/tmp/commitkin-results-Kyf71H/report.json
+
+Node v26.14.0 linux x64 ICU 78.3 tzdata 2026e TZ=UTC
+dayjs 0.0.0-development, Vitest 5.0.0
+SHA256 0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e /work/node_modules/dayjs/dayjs.min.js
+SHA256 ad65a1d3f55d14eb97a001b55a9a41ee9c289319c32e22b373b48935e2c363f9 /work/node_modules/dayjs/plugin/timezone.js
+SHA256 7e01072e6f1f2e646506a083ccc500ed19c5a657a5a6645b3fafeccdf3ce9c0a /work/node_modules/dayjs/plugin/utc.js
+JSON report written to /tmp/commitkin-results-Kyf71H/report.json
+COMMITKIN_RESULTS {"passed":1,"failures":[]}
+status 0

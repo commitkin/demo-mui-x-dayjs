@@ -1,0 +1,48 @@
+Production Commitkin (GitHub App 2043789), 2026-12-14 UTC
+https://github.com/commitkin/demo-dayjs/pull/1/checks?check_run_id=151659886159
+Conclusion: failure. A consumer passed on the base and produced a repeatable test or compiler failure on the proposed merge.
+Base bc21b75a6eee5126777196804ead4709866bd876 from iamkun/dayjs 98364bcebc047529345cc8c2bbcc44a6a8c18e79
+Head 4daace61a1e44efc2c79f25ea11c2141ccc74d0e from iamkun/dayjs e27ee8021a512b5770ffe683e010830bb9b6fb6d
+Proposed merge abb00e788dae4740102d6506d1664b49407d5045 shares tree 28ea5035c419e4a4876c072cfb5bea2b8a44ee2a with head
+Consumer commitkin/demo-mui-x-dayjs 7362a4ff49c801fcc6756bdf7fa14ef1020058fb
+Command verification 49291355098 passed. Comparison workflow run 49291515562.
+Test-only backport from mui/mui-x 3353a21c1c9ceccd575f1d74ec939a0c1f7ed823 lines 152-159 in AdapterDayjs.test.tsx
+Unmodified AdapterDayjs.ts from 9084cd25c01b144499d5bae4d1467a56ddc38237
+package-lock.json SHA256 1e73d97ffd44e858df6d0c7273014ecb8797b9142fea32930ba9c0eed981094a
+node:26.14.0-bookworm@sha256:9f86aa4ebc43c4d83c6c53ed61ec5b969a5204c6c59af9ff36a1d566b9b6218f linux/amd64 npm 11.21.3
+npm pack --offline, fresh npm ci --offline for each attempt, npm test (Vitest)
+Selected workflow output below, omitting runner setup and job prefixes. Attempt headings added.
+The installed artifacts, dependency digests, loaded module hashes and test results match the local replay.
+
+Base
+2026-12-14T12:58:13.2331989Z COMMITKIN_PACKAGE {"artifact":"c7886abcfdcf5e4a59969c1601145ee039d1589f410fcafb6f132d9ec0f9991e","installed":"c7886abcfdcf5e4a59969c1601145ee039d1589f410fcafb6f132d9ec0f9991e","dependencies":"34d34d175f7e979a911afef53889ba0c4b3a5ad3f6053216822e6a706c4da92c"}
+2026-12-14T12:58:13.2338693Z COMMITKIN_TEST_START
+2026-12-14T12:58:13.3031743Z > TZ=UTC vitest packages/x-date-pickers/src/AdapterDayjs/AdapterDayjs.test.tsx --run --reporter=json --outputFile=/tmp/commitkin-results-Y79izQ/report.json
+2026-12-14T12:58:13.5924591Z Node v26.14.0 linux x64 ICU 78.3 tzdata 2026e TZ=UTC
+2026-12-14T12:58:13.5931779Z dayjs 0.0.0-development, Vitest 5.0.0
+2026-12-14T12:58:13.5932488Z SHA256 0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e /work/node_modules/dayjs/dayjs.min.js
+2026-12-14T12:58:13.5933492Z SHA256 a8286f22f2647936d5e66d02d0aac197eb0e89c68892580493cda5c290d29191 /work/node_modules/dayjs/plugin/timezone.js
+2026-12-14T12:58:13.5934401Z SHA256 7e01072e6f1f2e646506a083ccc500ed19c5a657a5a6645b3fafeccdf3ce9c0a /work/node_modules/dayjs/plugin/utc.js
+2026-12-14T12:58:13.6744964Z COMMITKIN_RESULTS {"passed":1,"failures":[]}
+
+Proposed merge
+2026-12-14T12:58:15.0676151Z COMMITKIN_PACKAGE {"artifact":"d30518c42ba3cdfa97be69b3b5539b0e10876faf9033614424714c9ca8c47e27","installed":"d30518c42ba3cdfa97be69b3b5539b0e10876faf9033614424714c9ca8c47e27","dependencies":"34d34d175f7e979a911afef53889ba0c4b3a5ad3f6053216822e6a706c4da92c"}
+2026-12-14T12:58:15.0677321Z COMMITKIN_TEST_START
+2026-12-14T12:58:15.1343180Z > TZ=UTC vitest packages/x-date-pickers/src/AdapterDayjs/AdapterDayjs.test.tsx --run --reporter=json --outputFile=/tmp/commitkin-results-eF0A8X/report.json
+2026-12-14T12:58:15.4200944Z Node v26.14.0 linux x64 ICU 78.3 tzdata 2026e TZ=UTC
+2026-12-14T12:58:15.4201520Z dayjs 0.0.0-development, Vitest 5.0.0
+2026-12-14T12:58:15.4207052Z SHA256 0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e /work/node_modules/dayjs/dayjs.min.js
+2026-12-14T12:58:15.4208143Z SHA256 a3b4355ffa08430c383bd641acf8f6ad382429ca8b90804953ce920ec85c04e9 /work/node_modules/dayjs/plugin/timezone.js
+2026-12-14T12:58:15.4209001Z SHA256 7e01072e6f1f2e646506a083ccc500ed19c5a657a5a6645b3fafeccdf3ce9c0a /work/node_modules/dayjs/plugin/utc.js
+2026-12-14T12:58:15.5042564Z COMMITKIN_RESULTS {"passed":0,"failures":["/work/packages/x-date-pickers/src/AdapterDayjs/AdapterDayjs.test.tsx <AdapterDayjs /> Adapter timezone Dates predating the timezone standardization getDaysInMonth: should return the number of days in the month before 1970 AssertionError: expected 1 to equal 31\n    at /work/packages/x-date-pickers/src/AdapterDayjs/AdapterDayjs.test.tsx:15:50\n    at file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:1628:35\n    at file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:26\n    at file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3319:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3314:10)\n    at file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3299:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3257:10)\n    at file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3876:64"]}
+
+Fresh retry of proposed merge
+2026-12-14T12:58:16.5437037Z COMMITKIN_PACKAGE {"artifact":"d30518c42ba3cdfa97be69b3b5539b0e10876faf9033614424714c9ca8c47e27","installed":"d30518c42ba3cdfa97be69b3b5539b0e10876faf9033614424714c9ca8c47e27","dependencies":"34d34d175f7e979a911afef53889ba0c4b3a5ad3f6053216822e6a706c4da92c"}
+2026-12-14T12:58:16.5439098Z COMMITKIN_TEST_START
+2026-12-14T12:58:16.6129136Z > TZ=UTC vitest packages/x-date-pickers/src/AdapterDayjs/AdapterDayjs.test.tsx --run --reporter=json --outputFile=/tmp/commitkin-results-r2DRxS/report.json
+2026-12-14T12:58:16.9011612Z Node v26.14.0 linux x64 ICU 78.3 tzdata 2026e TZ=UTC
+2026-12-14T12:58:16.9013997Z dayjs 0.0.0-development, Vitest 5.0.0
+2026-12-14T12:58:16.9015057Z SHA256 0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e /work/node_modules/dayjs/dayjs.min.js
+2026-12-14T12:58:16.9016209Z SHA256 a3b4355ffa08430c383bd641acf8f6ad382429ca8b90804953ce920ec85c04e9 /work/node_modules/dayjs/plugin/timezone.js
+2026-12-14T12:58:16.9017317Z SHA256 7e01072e6f1f2e646506a083ccc500ed19c5a657a5a6645b3fafeccdf3ce9c0a /work/node_modules/dayjs/plugin/utc.js
+2026-12-14T12:58:16.9852981Z COMMITKIN_RESULTS {"passed":0,"failures":["/work/packages/x-date-pickers/src/AdapterDayjs/AdapterDayjs.test.tsx <AdapterDayjs /> Adapter timezone Dates predating the timezone standardization getDaysInMonth: should return the number of days in the month before 1970 AssertionError: expected 1 to equal 31\n    at /work/packages/x-date-pickers/src/AdapterDayjs/AdapterDayjs.test.tsx:15:50\n    at file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:1628:35\n    at file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:26\n    at file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3319:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3314:10)\n    at file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3299:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3257:10)\n    at file:///work/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3876:64"]}
